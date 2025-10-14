@@ -1,0 +1,38 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>SDG KazNU PolyU</title>
+    {% if debug %}
+        <script type="module" src="http://localhost:5173/static/@vite/client"></script>
+        <script type="module" src="http://localhost:5173/static/core/static/src/js/main.js"></script>
+    {% else %}
+        <!-- Имена могут отличаться, нужно будет проверить в dist/manifest.json -->
+        <link rel="stylesheet" href="{% static 'assets/main-*.css' %}">
+        <script type="module" src="{% static 'assets/main-*.js' %}"></script>
+    {% endif %}
+  </head>
+  <body>
+    <header>
+      <nav>
+        <h1 class="text-primary text-2xl font-heading">SDG KazNU PolyU</h1>
+        <div class="space-x-6">
+          <a href="#">Главная</a>
+          <a href="#">О нас</a>
+          <a href="#">Контакты</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="max-w-3xl mx-auto text-center mt-20">
+      <h1>Современный интерфейс Django + Vite + Tailwind</h1>
+      <p>Минимализм, лёгкость, зелёные и бордовые акценты, как хотел заказчик.</p>
+      <div class="mt-8 space-x-4">
+        <button class="btn btn-primary">Зелёная кнопка</button>
+        <button class="btn btn-accent">Бордовая кнопка</button>
+      </div>
+    </main>
+  </body>
+</html>

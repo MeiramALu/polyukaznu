@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==== БАЗОВЫЙ СТИЛЬ САЙТА ==== */
+
+body {
+  @apply bg-white text-gray-800 font-sans min-h-screen;
+}
+
+h1 {
+  @apply text-4xl font-bold text-primary mb-4;
+}
+
+p {
+  @apply text-lg leading-relaxed;
+}
+
+.btn {
+  @apply inline-block px-5 py-2 rounded-lg transition-all duration-200 font-medium;
+}
+
+.btn-primary {
+  @apply bg-primary text-white hover:bg-emerald-700;
+}
+
+.btn-accent {
+  @apply bg-accent text-white hover:bg-red-800;
+}
+
+/* ==== ШАПКА ==== */
+
+header {
+  @apply w-full py-4 shadow-sm bg-white sticky top-0;
+}
+
+header nav {
+  @apply max-w-6xl mx-auto flex justify-between items-center px-6;
+}
+
+header a {
+  @apply text-gray-700 font-semibold hover:text-primary transition-colors;
+}
