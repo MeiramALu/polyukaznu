@@ -1,0 +1,129 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% translate "SDG KazNU PolyU" %}</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#800020', // Бордовый
+                        'accent': '#006B5B',  // Зеленый
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Libraries CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/css/lightgallery.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/css/lg-thumbnail.min.css" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'src/css/style.css' %}">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-white font-sans text-gray-800 antialiased">
+    <div id="app" class="flex flex-col min-h-screen">
+        <!-- Header -->
+        <header id="main-header" class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50 transition-all duration-300">
+           <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <a href="{% url 'pages:index' %}" class="flex items-center space-x-2">
+                    <span class="text-xl font-bold text-accent">🌱 {% translate "SDG KazNU PolyU" %}</span>
+                </a>
+                <div class="flex items-center space-x-6">
+                    <ul class="hidden md:flex items-center space-x-6">
+                        <li><a href="{% url 'pages:index' %}" class="text-gray-600 hover:text-primary font-medium transition-colors">{% translate "Главная" %}</a></li>
+                        <li><a href="{% url 'pages:about' %}" class="text-gray-600 hover:text-primary font-medium transition-colors">{% translate "О Нас" %}</a></li>
+                        <li><a href="{% url 'pages:contacts' %}" class="text-gray-600 hover:text-primary font-medium transition-colors">{% translate "Контакты" %}</a></li>
+                    </ul>
+                    <!-- Language Switcher -->
+                    <form action="{% url 'set_language' %}" method="post">
+                        {% csrf_token %}
+                        <input name="next" type="hidden" value="{{ request.path }}">
+                        <select name="language" onchange="this.form.submit()" class="border-gray-300 rounded-md shadow-sm focus:border-primary focus:ring focus:ring-primary/20 text-sm py-1">
+                            {% get_current_language as LANGUAGE_CODE %}
+                            {% get_available_languages as LANGUAGES %}
+                            {% for lang_code, lang_name in LANGUAGES %}
+                                <option value="{{ lang_code }}" {% if lang_code == LANGUAGE_CODE %}selected{% endif %}>
+                                    {{ lang_code|upper }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </form>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-grow">
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900 text-white">
+            <div class="container mx-auto px-6 py-12">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div class="md:col-span-2">
+                        <h3 class="text-lg font-bold">🌱 {% translate "SDG KazNU PolyU" %}</h3>
+                        <p class="text-gray-400 mt-2 max-w-md">{% translate "Совместные инновационные проекты для достижения Целей Устойчивого Развития." %}</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-200">{% translate "Навигация" %}</h4>
+                        <ul class="mt-4 space-y-2">
+                            <li><a href="{% url 'pages:index' %}" class="text-gray-400 hover:text-white transition-colors">{% translate "Главная" %}</a></li>
+                            <li><a href="{% url 'pages:about' %}" class="text-gray-400 hover:text-white transition-colors">{% translate "О Нас" %}</a></li>
+                            <li><a href="{% url 'pages:contacts' %}" class="text-gray-400 hover:text-white transition-colors">{% translate "Контакты" %}</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-200">{% translate "Контакты" %}</h4>
+                        <ul class="mt-4 space-y-2 text-gray-400">
+                           <li>{% translate "пр. аль-Фараби 71" %}</li>
+                           <li>{% translate "Алматы, Казахстан" %}</li>
+                           <li>info@sdg-kaznu-polyu.org</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-8 border-t border-gray-800 pt-6 text-center text-gray-500 text-sm">
+                    <p>&copy; {% now "Y" %} SDG KazNU PolyU. {% translate "Все права защищены." %}</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Back to top button -->
+        <button id="to-top-button" title="Back to Top" class="hidden fixed z-50 bottom-10 right-10 p-3 border-0 w-12 h-12 rounded-full shadow-md bg-primary text-white text-lg font-semibold transition-all duration-300 transform hover:scale-110">
+            &uarr;
+        </button>
+    </div>
+
+    <!-- Libraries JS -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/lightgallery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/plugins/thumbnail/lg-thumbnail.min.js"></script>
+
+    <!-- Vite Client -->
+    <script type="module" src="http://localhost:5173/@vite/client"></script>
+
+    <!-- Custom JS -->
+    <script type="module" src="{% static 'src/js/main.js' %}"></script>
+
+</body>
+</html>
+

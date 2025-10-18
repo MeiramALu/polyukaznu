@@ -1,0 +1,173 @@
+{% extends "pages/base_pages.html" %}
+{% load static i18n %}
+
+{% block content %}
+<section class="relative h-[65vh] min-h-[500px] bg-gray-800 text-white">
+    <img src="https://placehold.co/1920x1080/2D3748/E2E8F0?text=SDG+Collaboration"
+         alt="University Campus Background"
+         class="absolute inset-0 w-full h-full object-cover z-0">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/50 to-transparent"></div>
+    <div class="relative z-10 h-full flex flex-col items-center justify-end text-center p-6 pb-20">
+        <div data-aos="fade-up">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.6);">
+                {% translate "Инновации для Устойчивого Развития" %}
+            </h1>
+            <p class="max-w-3xl mx-auto text-lg text-gray-200 mb-8" style="text-shadow: 1px 1px 4px rgba(0,0,0,0.6);">
+                {% translate "Сотрудничество между КазНУ и PolyU для достижения Целей Устойчивого Развития ООН." %}
+            </p>
+            <a href="{% url 'pages:about' %}" class="bg-primary text-white font-bold py-3 px-8 rounded-lg hover:bg-opacity-90 transition-transform transform hover:scale-105 shadow-lg">
+                {% translate "Узнать больше" %}
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="py-20 bg-white">
+    <div class="container mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="relative h-96" data-aos="fade-right">
+                <img src="https://placehold.co/600x400/cccccc/333333?text=Main+Event" alt="Main project photo" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4/5 rounded-3xl shadow-2xl transform -rotate-3 transition-transform hover:rotate-0 hover:scale-105">
+                <img src="https://placehold.co/200x200/cccccc/333333?text=Team" alt="Team photo" class="absolute top-0 left-0 w-32 h-32 rounded-full shadow-lg border-4 border-white">
+                <img src="https://placehold.co/200x200/cccccc/333333?text=Meeting" alt="Meeting photo" class="absolute bottom-0 right-0 w-36 h-36 rounded-full shadow-lg border-4 border-white">
+            </div>
+            <div data-aos="fade-left">
+                <h2 class="text-3xl md:text-4xl font-bold text-accent">{% translate "О нашем проекте" %}</h2>
+                <p class="mt-4 text-gray-600 leading-relaxed">
+                    {% translate "Наша цель — стать ведущим академическим центром для социального развития, политики и исследований. Мы стремимся предоставлять превосходные программы и проводить исследования в сотрудничестве с научным сообществом, а также расширять нашу сеть на другие страны для продвижения региональных и международных партнерств в области образования и науки." %}
+                </p>
+                 <a href="{% url 'pages:about' %}" class="mt-6 inline-block text-primary font-bold group">
+                    <span>{% translate "Узнать больше о нас" %}</span>
+                    <span class="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">&rarr;</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section id="news" class="py-20 section-bg">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-12" data-aos="fade-up">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800">{% translate "Новости и События" %}</h2>
+            <p class="mt-4 text-lg text-gray-500">{% translate "Будьте в курсе наших последних достижений, исследований и предстоящих мероприятий." %}</p>
+        </div>
+        <div class="swiper-container news-slider" data-aos="fade-up" data-aos-delay="200">
+            <div class="swiper-wrapper pb-12"> {% for news in latest_news %}
+                <div class="swiper-slide h-auto">
+                    <div class="group bg-white rounded-xl shadow-lg overflow-hidden h-full flex flex-col">
+                        <div class="overflow-hidden">
+                            <img src="{{ news.image.url }}" alt="{{ news.title }}" class="w-full h-56 object-cover transition-transform duration-300 group-hover:scale-105">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold text-gray-800 mb-4 transition-colors group-hover:text-accent flex-grow">{{ news.title }}</h3>
+                            <div class="flex items-center text-sm text-gray-500 mt-4">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                <span>{{ news.created_at|date:"d M Y" }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="swiper-slide text-center"><p>{% translate "Добавьте новости в админ-панели" %}</p></div>
+                {% endfor %}
+            </div>
+             <div class="swiper-pagination"></div>
+        </div>
+    </div>
+</section>
+
+
+<section id="team" class="py-20 bg-white">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-12" data-aos="fade-up">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800">{% translate "Наша Команда" %}</h2>
+            <p class="text-gray-600 mt-2 max-w-2xl mx-auto">{% translate "Познакомьтесь с экспертами, стоящими за нашими инициативами." %}</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {% for member in team_members %}
+            <div class="text-center bg-gray-50 rounded-xl p-8 hover:shadow-xl transition-shadow duration-300" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:1 }}00">
+                <img class="w-32 h-32 mx-auto rounded-full object-cover shadow-lg mb-4 ring-4 ring-white" src="{{ member.photo.url }}" alt="{{ member.full_name }}">
+                <h3 class="text-xl font-bold text-gray-800">{{ member.full_name }}</h3>
+                <p class="text-primary font-medium">{{ member.position }}</p>
+            </div>
+            {% empty %}
+             <div class="col-span-4 text-center"><p>{% translate "Добавьте участников команды в админ-панели" %}</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="testimonials" class="py-20 section-bg">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-12" data-aos="fade-up">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800">{% translate "Отзывы" %}</h2>
+            <p class="text-gray-600 mt-2 max-w-2xl mx-auto">{% translate "Что говорят о нашем сотрудничестве." %}</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {% for testimonial in testimonials %}
+            <div class="bg-white p-8 rounded-xl shadow-lg border-l-4 border-accent" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:1 }}00">
+                <p class="text-gray-600 italic mb-6">"{{ testimonial.text }}"</p>
+                <div class="flex items-center space-x-4">
+                    <img class="w-14 h-14 rounded-full object-cover" src="{{ testimonial.author_photo.url }}" alt="{{ testimonial.author_name }}">
+                    <div>
+                        <p class="font-bold text-gray-900">{{ testimonial.author_name }}</p>
+                        <p class="text-sm text-gray-500">{{ testimonial.author_position }}</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="lg:col-span-2 text-center"><p>{% translate "Добавьте отзывы в админ-панели" %}</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="gallery" class="py-20 bg-white">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-12" data-aos="fade-up">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800">{% translate "Фотогалерея" %}</h2>
+            <p class="text-gray-600 mt-2 max-w-2xl mx-auto">{% translate "Яркие моменты нашей совместной работы." %}</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="lightgallery">
+            {% for image in gallery_images %}
+            <a href="{{ image.image.url }}" class="gallery-item group relative block" data-aos="zoom-in" data-aos-delay="{{ forloop.counter0|add:1 }}00">
+                <img src="{{ image.image.url }}" alt="{{ image.title }}" class="w-full h-64 object-cover rounded-lg shadow-md">
+                <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300 rounded-lg">
+                    <p class="text-white font-bold">{{ image.title }}</p>
+                </div>
+            </a>
+            {% empty %}
+             <div class="col-span-4 text-center"><p>{% translate "Добавьте фото в галерею в админ-панели" %}</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="partners" class="py-20 section-bg">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-12" data-aos="fade-up">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800">{% translate "Наши Партнеры" %}</h2>
+        </div>
+        <div class="swiper-container partners-slider" data-aos="fade-up" data-aos-delay="200">
+            <div class="swiper-wrapper pb-12"> {% for partner in partners %}
+                <div class="swiper-slide h-auto">
+                    <a href="{{ partner.website_url|default:'#' }}" target="_blank" rel="noopener noreferrer"
+                       class="block bg-white rounded-2xl shadow-md p-6 h-full text-center transition-all duration-300 ease-in-out group">
+                        <div class="h-24 flex items-center justify-center">
+                            <img src="{{ partner.logo.url }}" alt="{{ partner.name }}"
+                                 class="h-16 w-auto object-contain mx-auto transition-all duration-300 grayscale group-hover:grayscale-0">
+                        </div>
+                        <h4 class="font-semibold text-gray-700 mt-4 group-hover:text-primary transition-colors">
+                            {{ partner.name }}
+                        </h4>
+                    </a>
+                </div>
+                {% empty %}
+                <div class="swiper-slide text-center"><p>{% translate "Добавьте партнеров в админ-панели" %}</p></div>
+                {% endfor %}
+            </div>
+             <div class="swiper-pagination"></div>
+        </div>
+    </div>
+</section>
+{% endblock %}

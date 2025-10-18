@@ -1,8 +1,7 @@
 from django.urls import path
 from . import views
 
-urlpatterns = [
-    path('', views.index, name='index'),
-    path('about/', views.about, name='about'),
-    path('contacts/', views.contacts, name='contacts'),
-]
+app_name = 'core'
+
+# Этот список должен быть пустым, чтобы не было конфликтов URL-адресов
+urlpatterns = []

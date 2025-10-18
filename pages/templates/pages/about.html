@@ -1,0 +1,79 @@
+{% extends 'pages/base_pages.html' %}
+{% load i18n static %}
+
+{% block content %}
+<section class="relative bg-gray-800 text-white py-32 bg-cover bg-center" style="background-image: url('https://placehold.co/1200x400/333333/FFFFFF?text=Team+Photo');">
+    <div class="absolute inset-0 bg-black opacity-50"></div>
+    <div class="container mx-auto px-6 text-left relative z-10" data-aos="fade-up">
+        <h1 class="text-5xl md:text-6xl font-extrabold">{% translate "About Us" %}</h1>
+
+    </div>
+</section>
+
+<section class="py-20 bg-gray-50">
+    <div class="container mx-auto px-6">
+        <div class="flex flex-col lg:flex-row items-center gap-12 mb-20">
+            <div class="lg:w-1/2" data-aos="fade-right">
+                <h2 class="text-3xl font-bold text-gray-800">{% translate "Who We Are" %}</h2>
+                <p class="text-gray-600 mt-4 leading-relaxed">
+                    {% translate "The China and Global Development Network (CGDN) is one of the centres of the Department of Applied Social Sciences at The Hong Kong Polytechnic University. CGDN (formerly China Research and Development Network) was established in 2005 in response to the rapid social transformation of Mainland China in the post-reform era. It emerged in response to the urgent need to develop indigenous social work theory and practice models in response to the growing demand for professional social services. Given the opportunities and challenges presented by the new geopolitical context, the network changed its name to CGDN in June 2021 to promote international cooperation in social work and global social development." %}
+                </p>
+            </div>
+            <div class="lg:w-1/2" data-aos="fade-left">
+                <div class="p-4 bg-white rounded-lg shadow-xl">
+                    <img src="https://placehold.co/600x400/cccccc/333333?text=CGDN" alt="{% translate 'Who We Are' %}" class="rounded-lg w-full">
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row-reverse items-center gap-12">
+            <div class="lg:w-1/2" data-aos="fade-left">
+                <h2 class="text-3xl font-bold text-accent mt-2">{% translate "Our Goal" %}</h2>
+                <p class="text-gray-600 mt-4 leading-relaxed">
+                    {% translate "The goal of CGDN is to become a leading academic centre for social development, social policy and social work research and practice in Mainland China and the world. CGDN has been committed to providing excellent capacity building programmes and engaging in rigorous research with the social work community in Mainland China. We also extend our network to other countries along the New Silk Road to promote regional and international partnerships in social work education, practice and research. To date, CGDN has contributed to the establishment of the Peking University-Hong Kong Polytechnic University China Social Work Research Center and the Yunnan University-Hong Kong Polytechnic University Center for Design and Social Development in mainland China; and, globally, the collaboration with universities and social welfare agencies in Israel, Kazakhstan, Thailand, and Vietnam." %}
+                </p>
+            </div>
+            <div class="lg:w-1/2" data-aos="fade-right">
+                <div class="p-4 bg-white rounded-lg shadow-xl">
+                    <img src="https://placehold.co/600x400/006B5B/FFFFFF?text=Our+Goal" alt="{% translate 'Our Goal' %}" class="rounded-lg w-full">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-20 bg-white">
+    <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div class="relative rounded-lg overflow-hidden shadow-xl group" data-aos="fade-up">
+                <img src="https://placehold.co/400x300/800020/FFFFFF?text=Missions" alt="{% translate 'Our Missions' %}" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+                    <h3 class="text-white text-3xl font-bold">{% translate "Our Missions" %}</h3>
+                </div>
+            </div>
+            <div class="relative rounded-lg overflow-hidden shadow-xl group" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://placehold.co/400x300/333333/FFFFFF?text=People" alt="{% translate 'Our People' %}" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+                    <h3 class="text-white text-3xl font-bold">{% translate "Our People" %}</h3>
+                </div>
+            </div>
+            <div class="relative rounded-lg overflow-hidden shadow-xl group" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://placehold.co/400x300/006B5B/FFFFFF?text=Works" alt="{% translate 'Our Works' %}" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+                    <h3 class="text-white text-3xl font-bold">{% translate "Our Works" %}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-20 bg-gray-50">
+    <div class="container mx-auto px-6 text-center" data-aos="fade-up">
+        <h2 class="text-3xl font-bold text-gray-800">{% translate "Присоединяйтесь к нашей команде" %}</h2>
+        <p class="text-gray-600 mt-2 max-w-2xl mx-auto">{% translate "Мы всегда ищем талантливых специалистов, разделяющих наши ценности. Свяжитесь с нами, чтобы узнать больше." %}</p>
+        <a href="{% url 'pages:contacts' %}" class="mt-8 inline-block bg-primary text-white font-bold py-3 px-8 rounded-lg hover:bg-opacity-90 transition-transform transform hover:scale-105 shadow-lg">
+            {% translate "Связаться с нами" %}
+        </a>
+    </div>
+</section>
+{% endblock %}

@@ -1,23 +1,21 @@
-// tailwind.config.js
 /** @type {import('tailwindcss').Config} */
-export default {
+module.exports = {
   content: [
-    "./core/templates/**/*.html",
-    "./**/templates/**/*.html",
-    "./core/static/**/*.js",
-    "./**/static/**/*.js",
+      './pages/templates/**/*.html',
+      './pages/static/src/js/**/*.js',
   ],
   theme: {
     extend: {
-      colors: {
-        primary: "#006B5B",
-        accent: "#800020",
-      },
-      fontFamily: {
-        sans: ["Inter", "ui-sans-serif", "system-ui"],
-        heading: ["Montserrat", "ui-sans-serif", "system-ui"],
-      },
+        colors: {
+            'primary': '#800020', // Бордовый - для кнопок и акцентов
+            'accent': '#006B5B',  // Зеленый - для иконок и заголовков
+        },
+        fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+        },
     },
   },
-  plugins: [],
-};
+  plugins: [
+      require('@tailwindcss/forms'),
+  ],
+}
